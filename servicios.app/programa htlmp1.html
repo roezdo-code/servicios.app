@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios Profesionales</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#eef2f7;
+      color:#333;
+    }
+
+    /* MENU */
+
+    .menu{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .contenedor{
+      background:white;
+      padding:50px;
+      width:500px;
+      border-radius:25px;
+      box-shadow:0 0 25px rgba(0,0,0,0.15);
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:40px;
+      font-size:45px;
+    }
+
+    .btn{
+      width:100%;
+      padding:22px;
+      margin:18px 0;
+      border:none;
+      border-radius:16px;
+      font-size:24px;
+      cursor:pointer;
+      transition:0.3s;
+      color:white;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    .enfermeria{
+      background:#007bff;
+    }
+
+    .tutorias{
+      background:#28a745;
+    }
+
+    .nineras{
+      background:#ff9800;
+    }
+
+    /* PAGINAS */
+
+    .pagina{
+      display:none;
+      min-height:100vh;
+      padding:40px;
+    }
+
+    .pagina h2{
+      font-size:55px;
+      margin-bottom:25px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 0 20px rgba(0,0,0,0.12);
+      max-width:1300px;
+      margin:auto;
+    }
+
+    .imagen{
+      width:100%;
+      height:450px;
+      object-fit:cover;
+      border-radius:20px;
+      margin-bottom:25px;
+    }
+
+    label{
+      display:block;
+      margin-top:18px;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:18px;
+      margin-top:10px;
+      border-radius:12px;
+      border:1px solid #ccc;
+      font-size:20px;
+    }
+
+    .precio{
+      margin-top:25px;
+      font-size:35px;
+      font-weight:bold;
+      color:#28a745;
+    }
+
+    .confirmar{
+      width:100%;
+      padding:20px;
+      margin-top:25px;
+      border:none;
+      border-radius:14px;
+      background:#28a745;
+      color:white;
+      font-size:24px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .confirmar:hover{
+      background:#1f8d38;
+    }
+
+    .volver{
+      background:#222;
+      color:white;
+      border:none;
+      padding:16px 28px;
+      border-radius:12px;
+      cursor:pointer;
+      margin-top:25px;
+      font-size:18px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- MENU -->
+
+  <div class="menu" id="menuPrincipal">
+
+    <div class="contenedor">
+
+      <h1>Servicios</h1>
+
+      <button class="btn enfermeria"
+      onclick="abrirPagina('enfermeria')">
+        Enfermería
+      </button>
+
+      <button class="btn tutorias"
+      onclick="abrirPagina('tutorias')">
+        Tutorías
+      </button>
+
+      <button class="btn nineras"
+      onclick="abrirPagina('nineras')">
+        Niñeras
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ENFERMERIA -->
+
+  <div class="pagina" id="enfermeria">
+
+    <h2>Servicio de Enfermería</h2>
+
+    <div class="card">
+
+      <img
+      class="imagen"
+      src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1400&auto=format&fit=crop">
+
+      <label>Nombre:</label>
+      <input type="text" id="nombreEnfermeria">
+
+      <label>Teléfono:</label>
+      <input type="text" id="telefonoEnfermeria">
+
+      <label>Día del servicio:</label>
+      <input type="date" id="fechaEnfermeria">
+
+      <label>Horario:</label>
+      <select id="horarioEnfermeria">
+        <option>8:00 AM - 4:00 PM</option>
+        <option>4:00 PM - 12:00 AM</option>
+        <option>12:00 AM - 8:00 AM</option>
+      </select>
+
+      <div class="precio">
+        8 horas por $2000
+      </div>
+
+      <button class="confirmar"
+      onclick="enviarWhatsApp(
+      'Enfermería',
+      'nombreEnfermeria',
+      'telefonoEnfermeria',
+      'fechaEnfermeria',
+      'horarioEnfermeria',
+      '$2000'
+      )">
+        Confirmar Servicio
+      </button>
+
+      <button class="volver"
+      onclick="volverMenu()">
+        Volver al menú
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- TUTORIAS -->
+
+  <div class="pagina" id="tutorias">
+
+    <h2>Servicio de Tutorías</h2>
+
+    <div class="card">
+
+      <img
+      class="imagen"
+      src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1400&auto=format&fit=crop">
+
+      <label>Nombre:</label>
+      <input type="text" id="nombreTutorias">
+
+      <label>Teléfono:</label>
+      <input type="text" id="telefonoTutorias">
+
+      <label>Día del servicio:</label>
+      <input type="date" id="fechaTutorias">
+
+      <label>Horario:</label>
+      <select id="horarioTutorias">
+        <option>9:00 AM - 11:00 AM</option>
+        <option>1:00 PM - 3:00 PM</option>
+        <option>5:00 PM - 7:00 PM</option>
+      </select>
+
+      <div class="precio">
+        2 horas por $500
+      </div>
+
+      <button class="confirmar"
+      onclick="enviarWhatsApp(
+      'Tutorías',
+      'nombreTutorias',
+      'telefonoTutorias',
+      'fechaTutorias',
+      'horarioTutorias',
+      '$500'
+      )">
+        Confirmar Servicio
+      </button>
+
+      <button class="volver"
+      onclick="volverMenu()">
+        Volver al menú
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- NIÑERAS -->
+
+  <div class="pagina" id="nineras">
+
+    <h2>Servicio de Niñeras</h2>
+
+    <div class="card">
+
+      <img
+      class="imagen"
+      src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=1400&auto=format&fit=crop">
+
+      <label>Nombre:</label>
+      <input type="text" id="nombreNineras">
+
+      <label>Teléfono:</label>
+      <input type="text" id="telefonoNineras">
+
+      <label>Día del servicio:</label>
+      <input type="date" id="fechaNineras">
+
+      <label>Horario:</label>
+      <select id="horarioNineras">
+        <option>8:00 AM - 12:00 PM</option>
+        <option>12:00 PM - 4:00 PM</option>
+        <option>4:00 PM - 8:00 PM</option>
+      </select>
+
+      <div class="precio">
+        4 horas por $400
+      </div>
+
+      <button class="confirmar"
+      onclick="enviarWhatsApp(
+      'Niñeras',
+      'nombreNineras',
+      'telefonoNineras',
+      'fechaNineras',
+      'horarioNineras',
+      '$400'
+      )">
+        Confirmar Servicio
+      </button>
+
+      <button class="volver"
+      onclick="volverMenu()">
+        Volver al menú
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function abrirPagina(id){
+
+      document.getElementById("menuPrincipal")
+      .style.display = "none";
+
+      let paginas =
+      document.querySelectorAll(".pagina");
+
+      paginas.forEach(pagina=>{
+        pagina.style.display = "none";
+      });
+
+      document.getElementById(id)
+      .style.display = "block";
+    }
+
+    function volverMenu(){
+
+      document.getElementById("menuPrincipal")
+      .style.display = "flex";
+
+      let paginas =
+      document.querySelectorAll(".pagina");
+
+      paginas.forEach(pagina=>{
+        pagina.style.display = "none";
+      });
+    }
+
+    /* WHATSAPP */
+
+    function enviarWhatsApp(
+      servicio,
+      nombreID,
+      telefonoID,
+      fechaID,
+      horarioID,
+      precio
+    ){
+
+      let nombre =
+      document.getElementById(nombreID).value;
+
+      let telefono =
+      document.getElementById(telefonoID).value;
+
+      let fecha =
+      document.getElementById(fechaID).value;
+
+      let horario =
+      document.getElementById(horarioID).value;
+
+      /* TU NUMERO */
+      let numero =
+      "5214494467004";
+
+      let mensaje =
+`🛎 NUEVA SOLICITUD
+
+📌 Servicio: ${servicio}
+
+👤 Nombre: ${nombre}
+
+📞 Teléfono: ${telefono}
+
+📅 Día: ${fecha}
+
+⏰ Horario: ${horario}
+
+💵 Precio: ${precio}`;
+
+      let url =
+`https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+      window.open(url, "_blank");
+
+    }
+
+  </script>
+
+</body>
+</html>
